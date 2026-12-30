@@ -1,1 +1,3 @@
+Top managers GW17: 960 squads, 40 free hits left out, 0 failed
+Top managers GW18: 918 squads, 82 free hits left out, 0 failed
 Report written to dev/index.html
