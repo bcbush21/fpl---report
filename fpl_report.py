@@ -94,6 +94,17 @@ def load_data():
         details=get(f"{DRAFT}/league/{league_id}/details"),
         fixtures=get(f"{CLASSIC}/fixtures/"),  # team ids match the Draft game
     )
+    # the draft itself, and your lineup in every gameweek so far, for the season history of who you've owned
+    d["draft_choices"] = _safe_get(f"{DRAFT}/draft/{league_id}/choices", "choices")
+
+    def my_gw(gw):
+        try:
+            return gw, get(f"{DRAFT}/entry/{ENTRY_ID}/event/{gw}").get("picks", [])
+        except requests.RequestException:
+            return gw, []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        d["my_gw_picks"] = dict(pool.map(my_gw, range(1, current + 1)))
+
     # the main FPL game publishes each club's set-piece order (penalties, direct free kicks, corners);
     # player codes are shared between the two games, so we can join on them
     try:
